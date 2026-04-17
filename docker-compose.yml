@@ -1,0 +1,20 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      args:
+        NER_BACKEND: ${NER_BACKEND:-spacy}
+    ports:
+      - "8000:8000"
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY:-}
+      - NER_BACKEND=${NER_BACKEND:-spacy}
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
